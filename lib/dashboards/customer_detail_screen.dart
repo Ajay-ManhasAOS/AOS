@@ -4,6 +4,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'customer_documents_section.dart';
+import '../xsell/customer_expiries_card.dart';
+import '../profile/profile_screen.dart';
 
 class CustomerDetailScreen extends StatefulWidget {
   final Map<String, dynamic> customer;
@@ -805,6 +807,29 @@ class _CustomerDetailScreenState extends State<CustomerDetailScreen> {
       appBar: AppBar(
         title: Text(c['name'] ?? ''),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.event_note),
+            tooltip: 'Due dates & renewals',
+            onPressed: () => showDialog(
+              context: context,
+              builder: (_) => Dialog(
+                child: SizedBox(
+                  width: 460,
+                  child: SingleChildScrollView(
+                    child: CustomerExpiriesCard(customerId: c['id']),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          IconButton(
+            icon: const Icon(Icons.assignment_ind),
+            tooltip: 'Profile & needs',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => ProfileScreen(customer: c)),
+            ),
+          ),
           IconButton(
             icon: const Icon(Icons.edit),
             tooltip: 'Edit Customer',

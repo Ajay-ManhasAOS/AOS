@@ -22,6 +22,9 @@ import 'data_export_screen.dart';
 import 'capital_screen.dart';
 import 'profit_sharing_screen.dart';
 import 'attendance_screen.dart';
+import '../xsell/xsell_admin_screen.dart';
+import '../xsell/followups_screen.dart';
+import '../leads/leads_screen.dart';
 
 Widget _lead(IconData icon, Color color) => CircleAvatar(
       backgroundColor: color.withOpacity(0.12),
@@ -120,10 +123,16 @@ class AdminDashboard extends StatelessWidget {
                 'Add, edit, or view all branches', () => const BranchesScreen()),
             _tile(context, Icons.miscellaneous_services, Colors.purple, 'Services Catalog',
                 'Manage services, rates, fees & incentives', () => const ServicesScreen()),
+            _tile(context, Icons.link, Colors.teal, 'Cross-sell Setup',
+                'Service groups, follow-up periods and renewals', () => const XsellAdminScreen()),
+            _tile(context, Icons.campaign, Colors.deepOrange, 'Follow-ups',
+                'Cross-sell opportunities due across all branches', () => const FollowupsScreen()),
             _tile(context, Icons.chat, Colors.cyan, 'Messages',
                 'Send/receive notes with branches', () => const BranchMessagesListScreen()),
             _tile(context, Icons.folder_special, Colors.amber.shade800, 'Firm Documents',
                 'Registration certificates, licenses, agreements', () => const FirmDocumentsScreen()),
+            _tile(context, Icons.person_search, Colors.indigo, 'Leads',
+                'Prospects who have not bought yet', () => const LeadsScreen()),
           ]),
           _group(Icons.inventory_2, Colors.brown, 'Inventory & Assets', [
             _tile(context, Icons.inventory_2, Colors.orange, 'Stock Report',

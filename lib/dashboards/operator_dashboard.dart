@@ -1,3 +1,4 @@
+import '../leads/leads_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -13,7 +14,7 @@ import 'my_applications_screen.dart';
 import 'services_screen.dart';
 import 'data_export_screen.dart';
 import 'reports_screen.dart';
-import 'reports_screen.dart';
+import '../xsell/followups_screen.dart';
 
 
 Widget _lead(IconData icon, Color color) => CircleAvatar(
@@ -181,6 +182,20 @@ class OperatorDashboard extends StatelessWidget {
                 'Delegated to Me',
                 'Tasks delegated from other branches',
                 () => const DelegatedTasksScreen()),
+          ),
+          Card(
+            child: ListTile(
+            leading: const Icon(Icons.campaign),
+            title: const Text('Follow-ups'),
+            onTap: () => Navigator.push(context,
+            MaterialPageRoute(builder: (_) => const FollowupsScreen())),
+            ),
+          ),
+          Card(
+            child: _tile(context, Icons.person_search, Colors.indigo,
+                'Leads',
+                'Prospects who have not bought yet',
+                () => const LeadsScreen()),
           ),
           _group(Icons.business, Colors.green.shade700, 'Branch Admin', [
             _tile(context, Icons.receipt, Colors.blue, 'Expenses',
