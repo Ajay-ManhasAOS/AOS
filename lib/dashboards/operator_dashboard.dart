@@ -11,9 +11,11 @@ import 'delegated_tasks_screen.dart';
 import '../change_password_screen.dart';
 import 'sales_screen.dart';
 import 'my_applications_screen.dart';
+import 'application_list_screen.dart';
 import 'services_screen.dart';
 import 'data_export_screen.dart';
 import 'reports_screen.dart';
+import '../xsell/vehicle_data_screen.dart';
 import '../xsell/followups_screen.dart';
 
 
@@ -41,6 +43,34 @@ Widget _stat(String label, int value, Color color) => Expanded(
             Text(label,
                 style: const TextStyle(color: Colors.white, fontSize: 12)),
           ],
+        ),
+      ),
+    );
+
+Widget _statTap(BuildContext context, String label, int value, Color color,
+        ApplicationFilter filter) =>
+    Expanded(
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => ApplicationListScreen(filter: filter)),
+        ),
+        child: Container(
+          margin: const EdgeInsets.symmetric(horizontal: 4),
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          decoration: BoxDecoration(
+            color: Colors.white.withOpacity(0.18),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Column(
+            children: [
+              Text('$value',
+                  style: TextStyle(color: color, fontSize: 24, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 2),
+              Text(label, style: const TextStyle(color: Colors.white, fontSize: 12)),
+            ],
+          ),
         ),
       ),
     );
@@ -143,10 +173,10 @@ class OperatorDashboard extends StatelessWidget {
                   const SizedBox(height: 12),
                   Row(
                     children: [
-                      _stat('Pending', pending, Colors.white),
-                      _stat('Under Process', inProc, Colors.white),
-                      _stat('Overdue', overdue,
-                          overdue > 0 ? Colors.yellowAccent : Colors.white),
+                      _statTap(context, 'Pending', pending, Colors.white, ApplicationFilter.pending),
+                      _statTap(context, 'Under Process', inProc, Colors.white, ApplicationFilter.underProcess),
+                      _statTap(context, 'Overdue', overdue,
+                          overdue > 0 ? Colors.yellowAccent : Colors.white, ApplicationFilter.overdue),
                     ],
                   ),
                 ],
@@ -209,6 +239,9 @@ class OperatorDashboard extends StatelessWidget {
                 'Request leave and track approval status', () => const LeavesScreen()),
             _tile(context, Icons.table_view, Colors.indigo, 'My Reports',
                 'View and download your payments and expenses', () => const DataExportScreen()),
+            _tile(context, Icons.directions_car, Colors.teal, 'Vehicles & Expiries',
+                'All vehicles with insurance, PUC and other due dates',
+                () => const VehicleDataScreen()),
             _tile(context, Icons.assessment, Colors.green.shade700, 'Branch Report',
                 'Sales and expenses of your branch, with details',
                 () => const ReportsScreen(ownBranchOnly: true)),
