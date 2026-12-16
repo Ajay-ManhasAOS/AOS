@@ -17,6 +17,7 @@ import 'data_export_screen.dart';
 import 'reports_screen.dart';
 import '../xsell/vehicle_data_screen.dart';
 import '../xsell/followups_screen.dart';
+import '../insurance/insurance_policies_screen.dart';
 
 
 Widget _lead(IconData icon, Color color) => CircleAvatar(
@@ -226,6 +227,12 @@ class OperatorDashboard extends StatelessWidget {
                 'Leads',
                 'Prospects who have not bought yet',
                 () => const LeadsScreen()),
+          ),
+          Card(
+            child: _tile(context, Icons.shield, Colors.indigo,
+                'Insurance Policies',
+                'Turtlemint policies and commission to receive',
+                () => const InsurancePoliciesScreen()),
           ),
           _group(Icons.business, Colors.green.shade700, 'Branch Admin', [
             _tile(context, Icons.receipt, Colors.blue, 'Expenses',

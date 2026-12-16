@@ -25,6 +25,7 @@ import 'attendance_screen.dart';
 import '../xsell/xsell_admin_screen.dart';
 import '../xsell/followups_screen.dart';
 import '../leads/leads_screen.dart';
+import '../insurance/insurance_policies_screen.dart';
 
 Widget _lead(IconData icon, Color color) => CircleAvatar(
       backgroundColor: color.withOpacity(0.12),
@@ -133,6 +134,9 @@ class AdminDashboard extends StatelessWidget {
                 'Registration certificates, licenses, agreements', () => const FirmDocumentsScreen()),
             _tile(context, Icons.person_search, Colors.indigo, 'Leads',
                 'Prospects who have not bought yet', () => const LeadsScreen()),
+            _tile(context, Icons.shield, Colors.indigo, 'Insurance Policies',
+                'Turtlemint policies and commission to receive',
+                () => const InsurancePoliciesScreen()),
           ]),
           _group(Icons.inventory_2, Colors.brown, 'Inventory & Assets', [
             _tile(context, Icons.inventory_2, Colors.orange, 'Stock Report',
