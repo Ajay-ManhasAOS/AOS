@@ -31,7 +31,8 @@ class _PayrollScreenState extends State<PayrollScreen> {
       final staffList = await supabase
           .from('staff')
           .select('id, name, role, salary, status, date_of_joining, date_of_leaving, branches(name)')
-          .neq('role', 'admin');
+          .neq('role', 'admin')
+          .neq('role', 'franchisee');
 
       final completedRequests = await supabase
           .from('service_requests')

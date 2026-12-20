@@ -163,7 +163,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final canApprove = _myRole == 'manager' || _myRole == 'admin';
+    final canApprove = _myRole == 'manager' || _myRole == 'admin' || _myRole == 'franchisee';
     final canAdd = _myRole == 'operator' || _myRole == 'manager' || _myRole == 'admin';
 
     return Scaffold(

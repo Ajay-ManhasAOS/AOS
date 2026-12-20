@@ -5,6 +5,7 @@ import 'login_screen.dart';
 import 'dashboards/admin_dashboard.dart';
 import 'dashboards/manager_dashboard.dart';
 import 'dashboards/operator_dashboard.dart';
+import 'dashboards/franchisee_dashboard.dart';
 
 final scaffoldMessengerKey = GlobalKey<ScaffoldMessengerState>();
 
@@ -177,6 +178,8 @@ class _RoleRouterState extends State<RoleRouter> {
         return const ManagerDashboard();
       case 'operator':
         return const OperatorDashboard();
+      case 'franchisee':
+        return const FranchiseeDashboard();
       default:
         return Scaffold(
           body: Center(

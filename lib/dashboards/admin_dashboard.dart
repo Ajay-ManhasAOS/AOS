@@ -26,6 +26,9 @@ import '../xsell/xsell_admin_screen.dart';
 import '../xsell/followups_screen.dart';
 import '../leads/leads_screen.dart';
 import '../insurance/insurance_policies_screen.dart';
+import '../franchise/franchise_settlement_screen.dart';
+import '../franchise/franchise_outlets_screen.dart';
+import '../franchise/franchise_investments_screen.dart';
 
 Widget _lead(IconData icon, Color color) => CircleAvatar(
       backgroundColor: color.withOpacity(0.12),
@@ -116,6 +119,15 @@ class AdminDashboard extends StatelessWidget {
                 'Capital received, used and remaining', () => const CapitalScreen()),
             _tile(context, Icons.pie_chart, Colors.deepPurple, 'Profit Sharing',
                 'Month-end profit split, capital recovery and payments', () => const ProfitSharingScreen()),
+            _tile(context, Icons.storefront, Colors.brown, 'Franchise Settlement',
+                'Monthly statement and payments for the franchise outlet',
+                () => const FranchiseSettlementScreen()),
+            _tile(context, Icons.add_business, Colors.brown, 'Franchise Outlets',
+                'Add outlets and set the terms of each agreement',
+                () => const FranchiseOutletsScreen()),
+            _tile(context, Icons.account_balance, Colors.brown, 'Franchise Investments',
+                'Setup costs, equipment and each side\'s contribution',
+                () => const FranchiseInvestmentsScreen()),
           ]),
           _group(Icons.dashboard_customize, Colors.deepPurple, 'Operations', [
             _tile(context, Icons.account_tree, Colors.deepPurple, 'Branch-wise Status',

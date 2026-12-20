@@ -35,7 +35,8 @@ class _PendingPayrollScreenState extends State<PendingPayrollScreen> {
       final staffList = await supabase
           .from('staff')
           .select('id, name, role, salary, status, date_of_joining, date_of_leaving, branches(name)')
-          .neq('role', 'admin');
+          .neq('role', 'admin')
+          .neq('role', 'franchisee');
 
       final runs = await supabase.from('payroll_runs').select('staff_id, month');
       final paid = {

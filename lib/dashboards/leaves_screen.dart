@@ -169,7 +169,7 @@ class _LeavesScreenState extends State<LeavesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final canApprove = _myRole == 'manager' || _myRole == 'admin';
+    final canApprove = _myRole == 'manager' || _myRole == 'admin' || _myRole == 'franchisee';
     final canRequest = _myRole == 'operator' || _myRole == 'manager';
     final df = DateFormat('dd MMM yyyy');
 
