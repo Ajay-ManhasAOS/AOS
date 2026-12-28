@@ -555,10 +555,13 @@ class _CustomerDetailScreenState extends State<CustomerDetailScreen> {
       builder: (context) => StatefulBuilder(
         builder: (context, setDialogState) {
           final requiredDocs = (selectedService?['required_documents'] as List?)?.cast<String>() ?? [];
-          final rate = selectedService == null
-              ? 0.0
-              : (selectedService!['base_rate'] as num? ?? 0).toDouble() + (selectedService!['govt_fee'] as num? ?? 0).toDouble();
           final quantity = int.tryParse(quantityController.text) ?? 1;
+          final bulkAbove = (selectedService?['bulk_above'] as num?)?.toInt();
+          final bulkRate = (selectedService?['bulk_rate'] as num?)?.toDouble();
+          final baseRate = (bulkAbove != null && bulkRate != null && quantity > bulkAbove)
+              ? bulkRate
+              : (selectedService?['base_rate'] as num? ?? 0).toDouble();
+          final rate = baseRate + (selectedService?['govt_fee'] as num? ?? 0).toDouble();
           final total = rate * quantity;
           final payable = (total - discount).clamp(0, double.infinity).toDouble();
 
