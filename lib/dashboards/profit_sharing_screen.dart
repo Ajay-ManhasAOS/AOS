@@ -92,6 +92,7 @@ class _ProfitSharingScreenState extends State<ProfitSharingScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('Net Distributable Profit: ${_m(_n(st['ndp']))}'),
+            Text('Carried forward: ${_m(_n(st['carried_out']))}'),
             Text('Capital recovery ($first): ${_m(_n(st['capital_recovery']))}'),
             Text('$first profit: ${_m(_n(st['first_profit']))}'),
             Text('$second profit: ${_m(_n(st['second_profit']))}'),
@@ -303,6 +304,8 @@ class _ProfitSharingScreenState extends State<ProfitSharingScreen> {
     final ndp = _n(st['ndp']);
     final p1 = _n(st['phase1_ndp']);
     final p2 = _n(st['phase2_ndp']);
+    final carriedIn = _n(st['carried_in']);
+    final carriedOut = _n(st['carried_out']);
     final cfg = _cfg!;
     final label = finalised ? 'Finalised' : (_isCurrentOrFuture ? 'In progress' : 'Draft');
     final color = finalised ? Colors.green : (_isCurrentOrFuture ? Colors.orange : Colors.blue);
@@ -335,16 +338,26 @@ class _ProfitSharingScreenState extends State<ProfitSharingScreen> {
             _line('Service revenue (after govt fees)', _n(st['service_revenue'])),
             _line('Salaries & incentives (from profit)', _n(st['salaries_total']), minus: true),
             _line('Expenses (from profit)', _n(st['expenses_total']), minus: true),
+            if (_n(st['franchise_net']) != 0)
+              _line('Franchise outlets (AOS net)', _n(st['franchise_net'])),
             const Divider(),
             _line('Operating result', _n(st['operating_result']), bold: true),
+            _line('Brought forward from last month', carriedIn),
+            _line('Split now', ndp, bold: true),
+            _line('Carried forward', carriedOut, bold: true),
             if (loss > 0)
               Padding(
                 padding: const EdgeInsets.only(top: 6),
-                child: Text('Loss of ${_m(loss)} is covered from capital. Nothing to distribute this month.',
+                child: Text('Loss of ${_m(loss)}, after using any carried profit, is covered from capital.',
                     style: TextStyle(color: Colors.orange.shade800)),
               )
+            else if (carriedOut > 0)
+              const Padding(
+                padding: EdgeInsets.only(top: 6),
+                child: Text('Nothing is split this month. The profit is split at quarter end.',
+                    style: TextStyle(fontSize: 12, color: Colors.grey)),
+              )
             else ...[
-              _line('Net Distributable Profit', ndp, bold: true),
               const Divider(),
               _line('Capital recovery to $first (${_pct(cfg['recovery_share'])} while recovering)', _n(st['capital_recovery'])),
               _line('$first: profit share', _n(st['first_profit'])),

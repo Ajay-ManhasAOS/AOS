@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'incentive_dialog.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:intl/intl.dart';
 
@@ -104,6 +105,7 @@ class _PayrollScreenState extends State<PayrollScreen> {
           'total': salary + incentive,
           'paid': paidRun != null,
           'paid_total': paidRun?['total_paid'],
+          'withheld': (paidRun?['incentive_withheld'] as num?)?.toDouble() ?? 0,
         });
       }
 
@@ -122,18 +124,15 @@ class _PayrollScreenState extends State<PayrollScreen> {
   }
 
   Future<void> _markPaid(Map<String, dynamic> row) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Confirm Payment'),
-        content: Text('Mark ₹${row['total'].toStringAsFixed(2)} as paid to ${row['name']} for ${DateFormat('MMMM yyyy').format(_selectedMonth)}?'),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
-          ElevatedButton(onPressed: () => Navigator.pop(context, true), child: const Text('Confirm')),
-        ],
-      ),
+    final give = await confirmPayroll(
+      context,
+      name: '${row['name']}',
+      month: DateFormat('MMMM yyyy').format(_selectedMonth),
+      salary: row['salary'] as double,
+      incentive: row['incentive'] as double,
     );
-    if (confirmed != true) return;
+    if (give == null) return;
+    final incentivePaid = give ? row['incentive'] as double : 0.0;
 
     try {
       final monthStr = DateTime(_selectedMonth.year, _selectedMonth.month, 1).toIso8601String().split('T')[0];
@@ -143,8 +142,9 @@ class _PayrollScreenState extends State<PayrollScreen> {
         'base_salary': row['salary'],
         'days_worked': row['days_worked'],
         'days_in_month': row['days_in_month'],
-        'incentive_total': row['incentive'],
-        'total_paid': row['total'],
+        'incentive_total': incentivePaid,
+        'incentive_withheld': (row['incentive'] as double) - incentivePaid,
+        'total_paid': (row['salary'] as double) + incentivePaid,
         'paid_by': supabase.auth.currentUser!.id,
       });
       _loadPayroll();
@@ -209,6 +209,8 @@ class _PayrollScreenState extends State<PayrollScreen> {
                           ),
                           Text('Salary: ₹${(r['salary'] as double).toStringAsFixed(2)}${r['days_worked'] != r['days_in_month'] ? ' (${r['days_worked']} of ${r['days_in_month']} days)' : ''}'),
                           Text('Incentive: ₹${(r['incentive'] as double).toStringAsFixed(2)}'),
+                          if ((r['withheld'] as double) > 0)
+                            Text('Incentive not given: ₹${(r['withheld'] as double).toStringAsFixed(2)}'),
                           Text('Total: ₹${(r['total'] as double).toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.bold)),
                           if (!paid)
                             Padding(

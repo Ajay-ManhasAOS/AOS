@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'incentive_dialog.dart';
 import 'package:intl/intl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -127,19 +128,15 @@ class _PendingPayrollScreenState extends State<PendingPayrollScreen> {
 
   Future<void> _markPaid(Map<String, dynamic> r) async {
     final label = DateFormat('MMMM yyyy').format(r['month'] as DateTime);
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Confirm payment'),
-        content: Text(
-            'Mark ₹${(r['total'] as double).toStringAsFixed(2)} as paid to ${r['name']} for $label?'),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
-          ElevatedButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Mark Paid')),
-        ],
-      ),
+    final give = await confirmPayroll(
+      context,
+      name: '${r['name']}',
+      month: label,
+      salary: r['salary'] as double,
+      incentive: r['incentive'] as double,
     );
-    if (ok != true) return;
+    if (give == null) return;
+    final incentivePaid = give ? r['incentive'] as double : 0.0;
     try {
       await supabase.from('payroll_runs').insert({
         'staff_id': r['staff_id'],
@@ -147,8 +144,9 @@ class _PendingPayrollScreenState extends State<PendingPayrollScreen> {
         'base_salary': r['salary'],
         'days_worked': r['days_worked'],
         'days_in_month': r['days_in_month'],
-        'incentive_total': r['incentive'],
-        'total_paid': r['total'],
+        'incentive_total': incentivePaid,
+        'incentive_withheld': (r['incentive'] as double) - incentivePaid,
+        'total_paid': (r['salary'] as double) + incentivePaid,
         'paid_by': supabase.auth.currentUser?.id,
       });
       if (mounted) {
